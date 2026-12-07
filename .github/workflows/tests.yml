@@ -1,10 +1,25 @@
+# ============================================================
+# PART 3: CONTINUOUS INTEGRATION (20%)
+# One workflow, two jobs. GitHub runs it on every push.
+#
+#   unit-tests    = runs test_battery.py (Part 1)
+#   system-tests  = runs test_mydb.py (Part 2)
+#
+# See results: GitHub repo > Actions tab > newest run
+# ============================================================
+
 name: Tests
 
+# WHEN it runs: on every push, or with the "Run workflow" button.
+# Indent with spaces, never tabs. Each level is 2 spaces.
 on:
   push:
   workflow_dispatch:
 
 jobs:
+  # Each job gets its own brand-new computer, so EVERY job needs all 4 steps:
+  #   1. get the code  2. set up Python  3. install packages  4. run the tests
+  # uses = a ready-made action, run = a terminal command
   unit-tests:
     runs-on: ubuntu-latest
     steps:
@@ -19,6 +34,8 @@ jobs:
       - name: Run unit tests
         run: python -m pytest test_battery.py --spec
 
+  # Must line up exactly with unit-tests.
+  # Same 4 steps, but the last one runs the other test file.
   system-tests:
     runs-on: ubuntu-latest
     steps:
