@@ -2,7 +2,6 @@ import pytest
 from battery import Battery
 from external_monitor import ExternalMonitor
 
-
 @pytest.fixture
 def battery():
     return Battery(100)
@@ -126,4 +125,33 @@ def describe_external_monitor():
             battery.drain(20)
     
             external_monitor.notify_drain.assert_not_called()  
-    
+
+class Phone:
+    def __init__(self, battery):
+        self.battery = battery
+
+    def isLow(self):
+        return self.battery.getCharge() < 20
+
+def describe_phone():
+
+    def it_is_low_when_charge_is_5(mocker):
+        battery = mocker.Mock(spec=Battery)
+        battery.getCharge.return_value = 5     # STUB: pretend the charge is 5
+        phone = Phone(battery)
+
+        assert phone.isLow() == True           # True because the stub said 5
+
+    def it_is_not_low_when_charge_is_25(mocker):
+        battery = mocker.Mock(spec=Battery)
+        battery.getCharge.return_value = 25     # STUB: pretend the charge is 25
+        phone = Phone(battery)
+
+        assert phone.isLow() == False           # False because the stub said 25
+
+    def it_is_exactly_at_threshold(mocker):
+        battery = mocker.Mock(spec=Battery)
+        battery.getCharge.return_value = 20     # STUB: pretend the charge is 20
+        phone = Phone(battery)
+
+        assert phone.isLow() == False           # False because the stub said 20
